@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLAMES 2026 — Ignite Your Skills</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg2: #111111;
+  --bg3: #181818;
+  --fire: #ff4d00;
+  --fire2: #ff7a00;
+  --fire3: #ffb347;
+  --text: #f0ece4;
+  --muted: #888880;
+  --border: rgba(255,77,0,0.18);
+  --card: rgba(255,255,255,0.03);
+  --glow: 0 0 40px rgba(255,77,0,0.25);
+  --font-head: 'Oswald', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-code: 'Space Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);overflow-x:hidden;line-height:1.6}
+::selection{background:rgba(255,77,0,0.35);color:#fff}
+
+/* SCROLL PROGRESS */
+#progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#ff4d00,#ffb347);z-index:9999;width:0%;transition:width 0.1s linear}
+
+/* MOUSE GLOW */
+#cursor-glow{position:fixed;pointer-events:none;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,0,0.07) 0%,transparent 70%);transform:translate(-50%,-50%);z-index:0;transition:opacity 0.3s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-family:var(--font-head);font-size:1.6rem;font-weight:700;letter-spacing:2px;color:var(--fire);text-decoration:none}
+.nav-logo span{color:var(--text)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-family:var(--font-body);font-weight:500;font-size:0.9rem;letter-spacing:0.5px;transition:color 0.2s;text-transform:uppercase}
+.nav-links a:hover,.nav-links a.active{color:var(--fire)}
+.nav-cta{background:var(--fire);color:#fff;padding:8px 22px;border-radius:2px;font-family:var(--font-head);font-weight:600;font-size:0.95rem;letter-spacing:1px;text-decoration:none;transition:all 0.2s;text-transform:uppercase}
+.nav-cta:hover{background:var(--fire2);box-shadow:0 0 20px rgba(255,77,0,0.4)}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:64px}
+.page.active{display:block}
+
+/* ============================
+   LANDING PAGE
+   ============================ */
+#page-home{display:block}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5%;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 60%,rgba(255,77,0,0.08),transparent);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,77,0,0.12);border:1px solid rgba(255,77,0,0.3);color:var(--fire3);font-family:var(--font-code);font-size:0.75rem;padding:6px 16px;border-radius:2px;letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--fire);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.5)}}
+.hero h1{font-family:var(--font-head);font-size:clamp(3rem,8vw,7.5rem);font-weight:700;line-height:0.95;letter-spacing:-1px;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1 .line-fire{color:var(--fire);text-shadow:0 0 60px rgba(255,77,0,0.4)}
+.hero h1 .line-white{color:var(--text)}
+.hero-typing-wrap{font-family:var(--font-code);font-size:1.1rem;color:var(--muted);margin-bottom:2.5rem;height:2rem}
+#typing-text{color:var(--fire3)}
+.cursor-blink{animation:blink 0.8s infinite;color:var(--fire)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{max-width:600px;font-size:1.05rem;color:var(--muted);line-height:1.7;margin-bottom:3rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:var(--fire);color:#fff;padding:14px 36px;border-radius:2px;font-family:var(--font-head);font-weight:600;font-size:1rem;letter-spacing:2px;text-decoration:none;text-transform:uppercase;transition:all 0.2s;position:relative;overflow:hidden;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--fire2);box-shadow:0 0 30px rgba(255,77,0,0.5);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--text);padding:14px 36px;border-radius:2px;font-family:var(--font-head);font-weight:600;font-size:1rem;letter-spacing:2px;text-decoration:none;text-transform:uppercase;transition:all 0.2s;border:1px solid rgba(255,255,255,0.2);cursor:pointer}
+.btn-outline:hover{border-color:var(--fire);color:var(--fire)}
+/* ripple */
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.3);transform:scale(0);animation:ripple-anim 0.5s linear;pointer-events:none}
+@keyframes ripple-anim{to{transform:scale(4);opacity:0}}
+
+.hero-stats{display:flex;gap:3rem;margin-top:5rem;flex-wrap:wrap;justify-content:center}
+.stat-item{text-align:center}
+.stat-num{font-family:var(--font-head);font-size:2.5rem;font-weight:700;color:var(--fire);line-height:1}
+.stat-label{font-size:0.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+
+/* SECTION SHARED */
+section{padding:6rem 5%}
+.section-tag{font-family:var(--font-code);font-size:0.75rem;color:var(--fire);text-transform:uppercase;letter-spacing:3px;margin-bottom:1rem}
+.section-title{font-family:var(--font-head);font-size:clamp(2rem,5vw,3.5rem);font-weight:700;text-transform:uppercase;line-height:1;margin-bottom:1rem}
+.section-title span{color:var(--fire)}
+.section-sub{color:var(--muted);font-size:1.05rem;max-width:600px;margin-bottom:3rem}
+.divider{width:60px;height:3px;background:var(--fire);margin:1.5rem 0}
+
+/* WHY SECTION */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.why-card{background:var(--card);border:1px solid var(--border);padding:2rem;border-radius:4px;transition:all 0.3s;position:relative;overflow:hidden}
+.why-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,77,0,0.05),transparent);opacity:0;transition:opacity 0.3s}
+.why-card:hover{border-color:rgba(255,77,0,0.5);transform:translateY(-4px);box-shadow:0 10px 40px rgba(255,77,0,0.1)}
+.why-card:hover::before{opacity:1}
+.why-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.why-card h3{font-family:var(--font-head);font-size:1.2rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;color:var(--text)}
+.why-card p{color:var(--muted);font-size:0.9rem;line-height:1.6}
+
+/* COUNTERS */
+.counters-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.counters-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;text-align:center}
+.counter-item .num{font-family:var(--font-head);font-size:3rem;font-weight:700;color:var(--fire);display:block}
+.counter-item .label{color:var(--muted);font-size:0.85rem;text-transform:uppercase;letter-spacing:2px}
+
+/* COLLEGES */
+.colleges-section{padding:4rem 5%;text-align:center;overflow:hidden}
+.colleges-marquee{display:flex;gap:3rem;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 15%,black 85%,transparent)}
+.colleges-track{display:flex;gap:3rem;animation:marquee 20s linear infinite;white-space:nowrap}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.college-tag{font-family:var(--font-code);font-size:0.8rem;color:var(--muted);letter-spacing:1px;padding:8px 20px;border:1px solid var(--border);border-radius:2px;white-space:nowrap}
+
+/* TESTIMONIALS */
+.testimonials{position:relative;overflow:hidden}
+.testi-slider{display:flex;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1)}
+.testi-card{min-width:100%;padding:0 10%;text-align:center}
+.testi-text{font-size:1.15rem;line-height:1.8;color:var(--text);font-style:italic;margin-bottom:2rem;max-width:700px;margin-left:auto;margin-right:auto}
+.testi-text::before{content:'"';font-family:var(--font-head);font-size:4rem;color:var(--fire);line-height:0;vertical-align:-1.5rem;margin-right:0.5rem}
+.testi-author{font-family:var(--font-head);font-size:0.9rem;text-transform:uppercase;letter-spacing:2px;color:var(--fire3)}
+.testi-role{font-size:0.8rem;color:var(--muted);margin-top:4px}
+.testi-dots{display:flex;justify-content:center;gap:8px;margin-top:2rem}
+.testi-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);cursor:pointer;transition:all 0.2s}
+.testi-dot.active{background:var(--fire);width:24px;border-radius:3px}
+
+/* COURSE PREVIEW CARDS */
+.course-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.cp-card{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:all 0.3s;cursor:pointer;text-decoration:none;display:block}
+.cp-card:hover{border-color:rgba(255,77,0,0.5);transform:translateY(-6px);box-shadow:0 20px 60px rgba(255,77,0,0.12)}
+.cp-header{background:rgba(255,77,0,0.08);padding:1.5rem;border-bottom:1px solid var(--border)}
+.cp-num{font-family:var(--font-code);font-size:0.7rem;color:var(--fire);letter-spacing:2px}
+.cp-title{font-family:var(--font-head);font-size:1.1rem;font-weight:600;text-transform:uppercase;margin-top:0.5rem;line-height:1.2}
+.cp-body{padding:1.5rem}
+.cp-price{font-family:var(--font-head);font-size:1.8rem;font-weight:700;color:var(--fire);margin-bottom:0.5rem}
+.cp-price small{font-size:0.8rem;color:var(--muted);text-decoration:line-through;font-family:var(--font-body);font-weight:400}
+.cp-dur{font-size:0.85rem;color:var(--muted);margin-bottom:1rem}
+.cp-tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:0.7rem;padding:3px 10px;border-radius:2px;background:rgba(255,77,0,0.1);color:var(--fire3);font-family:var(--font-code);letter-spacing:0.5px}
+
+/* ============================
+   COURSES PAGE
+   ============================ */
+.page-header{padding:5rem 5% 3rem;border-bottom:1px solid var(--border)}
+.course-full-grid{padding:4rem 5%;display:grid;gap:3rem}
+.course-card-full{background:var(--bg2);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:all 0.3s}
+.course-card-full:hover{border-color:rgba(255,77,0,0.4);box-shadow:0 0 60px rgba(255,77,0,0.06)}
+.ccf-top{display:grid;grid-template-columns:1fr auto;gap:2rem;padding:2.5rem;align-items:start}
+.ccf-badge{display:inline-flex;gap:8px;align-items:center;margin-bottom:1rem}
+.ccf-badge .num{font-family:var(--font-code);font-size:0.7rem;color:var(--fire);letter-spacing:2px;background:rgba(255,77,0,0.1);padding:4px 10px;border-radius:2px}
+.ccf-badge .diff{font-family:var(--font-code);font-size:0.7rem;padding:4px 10px;border-radius:2px}
+.diff-beginner{background:rgba(0,200,100,0.1);color:#00c864}
+.diff-intermediate{background:rgba(255,180,0,0.1);color:#ffb400}
+.diff-advanced{background:rgba(255,77,0,0.1);color:var(--fire)}
+.ccf-title{font-family:var(--font-head);font-size:1.8rem;font-weight:700;text-transform:uppercase;line-height:1.1;margin-bottom:0.75rem}
+.ccf-outcome{color:var(--muted);font-size:0.95rem;line-height:1.7;max-width:600px;margin-bottom:1.5rem}
+.ccf-meta{display:flex;gap:1.5rem;flex-wrap:wrap}
+.meta-item{display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--muted)}
+.meta-item strong{color:var(--text);font-weight:500}
+.ccf-price-block{text-align:right;min-width:160px}
+.ccf-price{font-family:var(--font-head);font-size:2.5rem;font-weight:700;color:var(--fire)}
+.ccf-orig{font-size:0.9rem;color:var(--muted);text-decoration:line-through}
+.ccf-save{display:inline-block;background:rgba(255,77,0,0.15);color:var(--fire3);font-size:0.75rem;padding:4px 10px;border-radius:2px;margin-top:4px;font-family:var(--font-code)}
+.ccf-enroll{display:block;background:var(--fire);color:#fff;text-align:center;padding:12px;border-radius:2px;font-family:var(--font-head);font-weight:600;letter-spacing:2px;text-decoration:none;text-transform:uppercase;margin-top:1rem;transition:all 0.2s}
+.ccf-enroll:hover{background:var(--fire2);box-shadow:0 0 20px rgba(255,77,0,0.4)}
+.ccf-bottom{border-top:1px solid var(--border);padding:2rem 2.5rem}
+.highlights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.hl-block h4{font-family:var(--font-code);font-size:0.7rem;color:var(--fire);text-transform:uppercase;letter-spacing:2px;margin-bottom:0.75rem}
+.hl-block ul{list-style:none}
+.hl-block ul li{font-size:0.88rem;color:var(--muted);padding:3px 0;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.hl-block ul li::before{content:'→';color:var(--fire);flex-shrink:0;font-size:0.8rem;margin-top:2px}
+
+/* ============================
+   ROADMAP PAGE
+   ============================ */
+.roadmap-nav{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--border);padding:0 5%;background:var(--bg2)}
+.rm-tab{padding:16px 24px;font-family:var(--font-head);font-size:0.9rem;font-weight:500;text-transform:uppercase;letter-spacing:1px;color:var(--muted);cursor:pointer;transition:all 0.2s;border-bottom:2px solid transparent;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none}
+.rm-tab:hover{color:var(--text)}
+.rm-tab.active{color:var(--fire);border-bottom-color:var(--fire)}
+.roadmap-content{padding:3rem 5%}
+.rm-panel{display:none}
+.rm-panel.active{display:block}
+.rm-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:3rem;background:var(--bg2);padding:1.5rem;border-radius:4px;border:1px solid var(--border)}
+.rm-ov-item{text-align:center;padding:1rem}
+.rm-ov-item .val{font-family:var(--font-head);font-size:1.5rem;font-weight:700;color:var(--fire)}
+.rm-ov-item .key{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.week-accordion{margin-bottom:1rem;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.week-header{display:flex;align-items:center;gap:1rem;padding:1.25rem 1.5rem;background:var(--bg2);cursor:pointer;transition:background 0.2s}
+.week-header:hover{background:rgba(255,77,0,0.05)}
+.week-header.open{background:rgba(255,77,0,0.07);border-bottom:1px solid var(--border)}
+.week-num{font-family:var(--font-code);font-size:0.7rem;color:var(--fire);background:rgba(255,77,0,0.1);padding:4px 10px;border-radius:2px;white-space:nowrap;letter-spacing:1px}
+.week-title{font-family:var(--font-head);font-size:1rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;flex:1}
+.week-range{font-family:var(--font-code);font-size:0.75rem;color:var(--muted)}
+.week-chevron{color:var(--muted);transition:transform 0.3s;font-size:0.8rem}
+.week-header.open .week-chevron{transform:rotate(180deg);color:var(--fire)}
+.week-body{display:none;padding:2rem;background:var(--bg)}
+.week-body.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.wb-block h4{font-family:var(--font-code);font-size:0.7rem;color:var(--fire3);text-transform:uppercase;letter-spacing:2px;margin-bottom:0.75rem;display:flex;align-items:center;gap:8px}
+.wb-block h4::before{content:'';width:12px;height:1px;background:var(--fire3)}
+.wb-block ul{list-style:none}
+.wb-block ul li{font-size:0.88rem;color:var(--muted);padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:8px;line-height:1.5}
+.wb-block ul li::before{content:'◆';color:var(--fire);font-size:0.5rem;margin-top:5px;flex-shrink:0}
+.wb-block ul li:last-child{border-bottom:none}
+.week-output{margin-top:1.5rem;grid-column:1/-1;background:rgba(255,77,0,0.05);border:1px solid rgba(255,77,0,0.2);border-left:3px solid var(--fire);padding:1.25rem;border-radius:2px}
+.week-output h4{font-family:var(--font-code);font-size:0.7rem;color:var(--fire);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem}
+.week-output p{color:var(--text);font-size:0.9rem;line-height:1.6}
+.rm-final-project{margin-top:3rem;background:var(--bg2);border:1px solid rgba(255,77,0,0.3);border-radius:6px;padding:2.5rem;position:relative;overflow:hidden}
+.rm-final-project::before{content:'FINAL PROJECT';position:absolute;top:-1px;left:2rem;font-family:var(--font-code);font-size:0.65rem;letter-spacing:3px;color:var(--fire);background:var(--bg2);padding:0 12px}
+.fp-title{font-family:var(--font-head);font-size:1.6rem;font-weight:700;text-transform:uppercase;color:var(--fire);margin-bottom:0.75rem}
+.fp-desc{color:var(--muted);font-size:0.95rem;line-height:1.7;margin-bottom:1.5rem}
+.fp-stack{display:flex;flex-wrap:wrap;gap:8px}
+.fp-tag{font-family:var(--font-code);font-size:0.7rem;padding:5px 12px;border:1px solid rgba(255,77,0,0.3);color:var(--fire3);border-radius:2px;letter-spacing:0.5px}
+.daily-routine{margin-top:2rem;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:4px;padding:1.5rem}
+.dr-title{font-family:var(--font-code);font-size:0.7rem;color:var(--fire);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem}
+.dr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
+.dr-slot{text-align:center;padding:1rem;background:var(--bg2);border-radius:4px}
+.dr-time{font-family:var(--font-head);font-size:0.85rem;color:var(--fire3)}
+.dr-act{font-size:0.8rem;color:var(--muted);margin-top:4px}
+
+/* ============================
+   REGISTRATION PAGE
+   ============================ */
+.reg-wrap{max-width:720px;margin:0 auto;padding:4rem 5%}
+.step-indicator{display:flex;gap:0;margin-bottom:3rem;position:relative}
+.step-indicator::before{content:'';position:absolute;top:16px;left:16px;right:16px;height:1px;background:var(--border)}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;position:relative;z-index:1}
+.step-circle{width:32px;height:32px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-code);font-size:0.75rem;color:var(--muted);transition:all 0.3s}
+.step-circle.done{background:var(--fire);border-color:var(--fire);color:#fff;box-shadow:0 0 16px rgba(255,77,0,0.4)}
+.step-circle.active{background:rgba(255,77,0,0.15);border-color:var(--fire);color:var(--fire)}
+.step-label{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-family:var(--font-code)}
+.form-step{display:none}
+.form-step.active{display:block}
+.form-group{margin-bottom:1.5rem}
+.form-label{font-family:var(--font-code);font-size:0.72rem;color:var(--fire3);text-transform:uppercase;letter-spacing:2px;display:block;margin-bottom:0.5rem}
+.form-input{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:2px;font-family:var(--font-body);font-size:0.95rem;transition:all 0.2s;outline:none}
+.form-input:focus{border-color:var(--fire);box-shadow:0 0 0 3px rgba(255,77,0,0.08)}
+.form-input.error{border-color:#ff4444}
+.error-msg{font-size:0.78rem;color:#ff4444;margin-top:4px;display:none}
+.error-msg.show{display:block}
+.course-select-grid{display:grid;grid-template-columns:1fr;gap:0.75rem;margin-top:0.5rem}
+.cs-option{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:2px;cursor:pointer;transition:all 0.2s}
+.cs-option:hover{border-color:rgba(255,77,0,0.3)}
+.cs-option.selected{border-color:var(--fire);background:rgba(255,77,0,0.06)}
+.cs-option input{display:none}
+.cs-check{width:18px;height:18px;border-radius:2px;border:1px solid var(--muted);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.cs-option.selected .cs-check{background:var(--fire);border-color:var(--fire)}
+.cs-option.selected .cs-check::after{content:'✓';color:#fff;font-size:0.7rem;font-weight:700}
+.cs-name{font-size:0.9rem;font-weight:500;flex:1}
+.cs-price{font-family:var(--font-code);font-size:0.8rem;color:var(--fire3)}
+.select-note{font-family:var(--font-code);font-size:0.72rem;color:var(--muted);margin-top:0.75rem;text-align:center}
+.confirm-summary{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:2rem;margin-bottom:2rem}
+.confirm-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.9rem}
+.confirm-row:last-child{border-bottom:none}
+.confirm-row .ckey{color:var(--muted)}
+.confirm-row .cval{font-weight:500}
+.success-screen{text-align:center;padding:3rem 0;display:none}
+.success-screen.show{display:block}
+.success-icon{font-size:4rem;margin-bottom:1.5rem}
+.success-title{font-family:var(--font-head);font-size:2.5rem;font-weight:700;text-transform:uppercase;color:var(--fire);margin-bottom:0.75rem}
+.success-msg{color:var(--muted);font-size:1rem;line-height:1.7;max-width:480px;margin:0 auto 2rem}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:4rem 5% 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .nav-logo{font-size:1.8rem;display:block;margin-bottom:1rem}
+.footer-brand p{color:var(--muted);font-size:0.9rem;line-height:1.7;max-width:300px}
+.footer-col h4{font-family:var(--font-code);font-size:0.7rem;color:var(--fire);text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:0.5rem}
+.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:0.88rem;transition:color 0.2s}
+.footer-col ul li a:hover{color:var(--fire)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{color:var(--muted);font-size:0.8rem}
+.social-links{display:flex;gap:1rem}
+.social-links a{color:var(--muted);font-size:0.8rem;text-decoration:none;font-family:var(--font-code);letter-spacing:1px;transition:color 0.2s}
+.social-links a:hover{color:var(--fire)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.6s cubic-bezier(0.4,0,0.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:all 0.6s cubic-bezier(0.4,0,0.2,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+
+/* FIRE LINE DECORATION */
+.fire-line{height:1px;background:linear-gradient(90deg,transparent,var(--fire),var(--fire2),transparent);margin:0}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .ccf-top{grid-template-columns:1fr}
+  .ccf-price-block{text-align:left}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:2rem}
+  .hero h1{font-size:clamp(2.5rem,10vw,5rem)}
+  .testi-card{padding:0 5%}
+  .rm-tab{padding:12px 16px;font-size:0.8rem}
+}
+@media(max-width:480px){
+  .footer-grid{grid-template-columns:1fr}
+  nav{padding:0 4%}
+  .hero h1{font-size:2.8rem}
+}
+
+/* fire bg particle effect */
+.fire-particles{position:absolute;bottom:0;left:0;right:0;height:200px;pointer-events:none;overflow:hidden}
+.particle{position:absolute;bottom:0;width:2px;border-radius:50%;animation:rise var(--dur,3s) ease-out var(--del,0s) infinite}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:0.6}100%{transform:translateY(-200px) translateX(var(--dx,0px)) scale(0);opacity:0}}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div id="cursor-glow"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showPage('home')">FLAMES<span>2026</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" data-page="home" class="active">Home</a></li>
+    <li><a href="#" onclick="showPage('courses')" data-page="courses">Courses</a></li>
+    <li><a href="#" onclick="showPage('roadmap')" data-page="roadmap">Roadmap</a></li>
+    <li><a href="#" onclick="showPage('register')" data-page="register">Register</a></li>
+  </ul>
+  <a href="#" onclick="showPage('register')" class="nav-cta">Enroll Now 🔥</a>
+</nav>
+
+<!-- ================================
+     PAGE: HOME
+     ================================ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="fire-particles" id="particles"></div>
+    <div class="hero-badge">
+      <span></span> Batch 2026 — Limited Seats
+    </div>
+    <h1>
+      <span class="line-fire">IGNITE YOUR</span><br>
+      <span class="line-white">SKILLS —</span><br>
+      <span class="line-fire">FLAMES 🔥</span>
+    </h1>
+    <div class="hero-typing-wrap">
+      <span id="typing-text"></span><span class="cursor-blink">|</span>
+    </div>
+    <p class="hero-desc">India's most intensive skill-building program for engineering students. Real projects. Real mentors. Real placements.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('register')">Start Your Journey</button>
+      <button class="btn-outline" onclick="showPage('courses')">Explore Courses</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num" data-target="2400">0</span><div class="stat-label">Students Trained</div></div>
+      <div class="stat-item"><span class="stat-num" data-target="94">0</span><div class="stat-label">% Placement Rate</div></div>
+      <div class="stat-item"><span class="stat-num" data-target="48">0</span><div class="stat-label">Partner Companies</div></div>
+      <div class="stat-item"><span class="stat-num" data-target="12">0</span><div class="stat-label">Avg LPA Package</div></div>
+    </div>
+  </section>
+
+  <!-- WHY FLAMES -->
+  <section>
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">Built For <span>Warriors</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Not another tutorial course. FLAMES 2026 is a transformation program built on real outcomes, accountability, and fire.</p>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">⚡</span>
+        <h3>Daily Battle Drills</h3>
+        <p>Structured 2–4 hour daily schedules with specific tasks, not vague "practice" goals. Every day has purpose and output.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🎯</span>
+        <h3>Project-First Learning</h3>
+        <p>No theory for theory's sake. Every concept is locked with a real-world implementation — APIs, deployments, live databases.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🧠</span>
+        <h3>1:1 Mentor Reviews</h3>
+        <p>Weekly code reviews by industry engineers. Get your code torn apart and rebuilt stronger — the way companies do it.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">📊</span>
+        <h3>Weekly Evaluations</h3>
+        <p>Timed tests, peer reviews, and performance tracking. Know exactly where you stand every single week.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🚀</span>
+        <h3>Placement Prep Built-In</h3>
+        <p>Resume building, mock interviews, DSA sheets, system design basics — placement support woven throughout the program.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🔥</span>
+        <h3>Cohort Energy</h3>
+        <p>Learn with 100+ motivated peers in a competitive, high-energy batch environment that forces growth through peer pressure.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTERS -->
+  <section class="counters-section">
+    <div class="counters-grid">
+      <div class="counter-item"><span class="num" data-target="5">0</span><span class="label">Courses Offered</span></div>
+      <div class="counter-item"><span class="num" data-target="45">0</span><span class="label">Min Days Per Course</span></div>
+      <div class="counter-item"><span class="num" data-target="180">0</span><span class="label">Projects Built</span></div>
+      <div class="counter-item"><span class="num" data-target="100">0</span><span class="label">+ Hiring Partners</span></div>
+    </div>
+  </section>
+
+  <!-- COLLEGES -->
+  <section class="colleges-section">
+    <div class="section-tag">Trusted By Students From</div>
+    <h2 class="section-title" style="margin-bottom:2rem">Top <span>Institutions</span></h2>
+    <div class="colleges-marquee">
+      <div class="colleges-track" id="marquee-track">
+        <span class="college-tag">IIT Delhi</span><span class="college-tag">NIT Trichy</span><span class="college-tag">BITS Pilani</span><span class="college-tag">VIT Vellore</span><span class="college-tag">NSUT</span><span class="college-tag">DTU</span><span class="college-tag">KIIT</span><span class="college-tag">SRM Chennai</span><span class="college-tag">Manipal</span><span class="college-tag">Amity</span><span class="college-tag">IIIT Hyderabad</span><span class="college-tag">UPES Dehradun</span><span class="college-tag">LPU</span><span class="college-tag">Chandigarh Univ.</span>
+        <span class="college-tag">IIT Delhi</span><span class="college-tag">NIT Trichy</span><span class="college-tag">BITS Pilani</span><span class="college-tag">VIT Vellore</span><span class="college-tag">NSUT</span><span class="college-tag">DTU</span><span class="college-tag">KIIT</span><span class="college-tag">SRM Chennai</span><span class="college-tag">Manipal</span><span class="college-tag">Amity</span><span class="college-tag">IIIT Hyderabad</span><span class="college-tag">UPES Dehradun</span><span class="college-tag">LPU</span><span class="college-tag">Chandigarh Univ.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="section-tag">What They Say</div>
+    <h2 class="section-title">Batch <span>Speaks</span></h2>
+    <div class="divider"></div>
+    <div class="testimonials" style="margin-top:3rem">
+      <div class="testi-slider" id="testi-slider">
+        <div class="testi-card">
+          <p class="testi-text">FLAMES completely changed how I code. Before, I could write syntax — after, I could think in systems. The daily tasks were brutal but the portfolio I built got me my first offer at a product startup.</p>
+          <p class="testi-author">Arjun Mehta</p>
+          <p class="testi-role">SDE-1 @ Razorpay · VIT Vellore, Batch '25</p>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">I was skeptical about another bootcamp. But the roadmap was so detailed and honest, I knew exactly what I was signing up for. The mentor feedback on my code was the most valuable thing I've received.</p>
+          <p class="testi-author">Priya Sharma</p>
+          <p class="testi-role">Data Analyst @ Swiggy · NSUT Delhi, Batch '25</p>
+        </div>
+        <div class="testi-card">
+          <p class="testi-text">The DSA+MERN bundle was exactly what I needed. From knowing nothing about graphs to solving medium LeetCode problems confidently — all in 60 days. Got placed in 2 months after the batch.</p>
+          <p class="testi-author">Rahul Verma</p>
+          <p class="testi-role">Full Stack Engineer @ Zepto · DTU, Batch '24</p>
+        </div>
+      </div>
+      <div class="testi-dots" id="testi-dots">
+        <div class="testi-dot active" onclick="goSlide(0)"></div>
+        <div class="testi-dot" onclick="goSlide(1)"></div>
+        <div class="testi-dot" onclick="goSlide(2)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSE PREVIEW -->
+  <section style="background:var(--bg2);padding:6rem 5%">
+    <div class="section-tag">Programs</div>
+    <h2 class="section-title">5 <span>Battle Paths</span></h2>
+    <div class="divider"></div>
+    <div class="course-preview">
+      <a href="#" onclick="showPage('courses')" class="cp-card reveal">
+        <div class="cp-header"><div class="cp-num">COURSE 01</div><div class="cp-title">Master DSA with Java / C++</div></div>
+        <div class="cp-body"><div class="cp-price">₹1,999 <small>₹4,999</small></div><div class="cp-dur">⏱ 45 Days · Beginner → Advanced</div><div class="cp-tags"><span class="tag">Arrays</span><span class="tag">Trees</span><span class="tag">DP</span><span class="tag">Graphs</span></div></div>
+      </a>
+      <a href="#" onclick="showPage('courses')" class="cp-card reveal">
+        <div class="cp-header"><div class="cp-num">COURSE 02</div><div class="cp-title">Full Stack MERN + Gen AI</div></div>
+        <div class="cp-body"><div class="cp-price">₹2,499 <small>₹5,999</small></div><div class="cp-dur">⏱ 60 Days · Intermediate</div><div class="cp-tags"><span class="tag">React</span><span class="tag">Node</span><span class="tag">MongoDB</span><span class="tag">OpenAI</span></div></div>
+      </a>
+      <a href="#" onclick="showPage('courses')" class="cp-card reveal">
+        <div class="cp-header"><div class="cp-num">COURSE 03</div><div class="cp-title">Full Stack Django + AI Agents</div></div>
+        <div class="cp-body"><div class="cp-price">₹2,299 <small>₹5,499</small></div><div class="cp-dur">⏱ 55 Days · Intermediate</div><div class="cp-tags"><span class="tag">Django</span><span class="tag">Python</span><span class="tag">LangChain</span></div></div>
+      </a>
+      <a href="#" onclick="showPage('courses')" class="cp-card reveal">
+        <div class="cp-header"><div class="cp-num">COURSE 04</div><div class="cp-title">Data Analytics & Industry Tools</div></div>
+        <div class="cp-body"><div class="cp-price">₹2,199 <small>₹4,999</small></div><div class="cp-dur">⏱ 50 Days · Beginner → Mid</div><div class="cp-tags"><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Pandas</span></div></div>
+      </a>
+      <a href="#" onclick="showPage('courses')" class="cp-card reveal">
+        <div class="cp-header" style="background:rgba(255,77,0,0.15)"><div class="cp-num">🔥 BUNDLE</div><div class="cp-title">DSA + WebD + AI — All In One</div></div>
+        <div class="cp-body"><div class="cp-price">₹2,699 <small>₹8,999</small></div><div class="cp-dur">⏱ 60 Days · Comprehensive</div><div class="cp-tags"><span class="tag">Everything</span><span class="tag">Best Value</span></div></div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:3rem">
+      <button class="btn-primary" onclick="showPage('register')">Claim Your Seat — Batch Filling Fast</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================================
+     PAGE: COURSES
+     ================================ -->
+<div id="page-courses" class="page">
+  <div class="page-header">
+    <div class="section-tag">All Programs</div>
+    <h1 class="section-title">Choose Your <span>Battle Path</span></h1>
+    <p class="section-sub">Every course is a 45–60 day intensive transformation. Pick your path. Follow the roadmap. Ship real work.</p>
+  </div>
+  <div class="fire-line"></div>
+  <div class="course-full-grid">
+
+    <!-- COURSE 1: DSA -->
+    <div class="course-card-full reveal">
+      <div class="ccf-top">
+        <div>
+          <div class="ccf-badge"><span class="num">01</span><span class="diff diff-intermediate">Beginner → Advanced</span></div>
+          <h2 class="ccf-title">Master DSA with Java / C++</h2>
+          <p class="ccf-outcome">Transform from someone who struggles with arrays to an engineer who can crack FAANG-level DSA rounds. You will build a disciplined problem-solving mindset, tackle 150+ curated LeetCode problems, and understand time & space complexity at an intuitive level.</p>
+          <div class="ccf-meta">
+            <span class="meta-item">⏱ <strong>45 Days</strong></span>
+            <span class="meta-item">📘 <strong>Java or C++</strong></span>
+            <span class="meta-item">🎯 <strong>Placement Ready</strong></span>
+            <span class="meta-item">👥 <strong>Batch of 40</strong></span>
+          </div>
+        </div>
+        <div class="ccf-price-block">
+          <div class="ccf-orig">₹4,999</div>
+          <div class="ccf-price">₹1,999</div>
+          <div class="ccf-save">SAVE 60%</div>
+          <a href="#" onclick="showPage('register')" class="ccf-enroll">Enroll Now →</a>
+        </div>
+      </div>
+      <div class="ccf-bottom">
+        <div class="highlights-grid">
+          <div class="hl-block"><h4>Topics Covered</h4><ul><li>Arrays, Strings, Hashing</li><li>Linked Lists, Stacks, Queues</li><li>Trees, Tries, Heaps</li><li>Graphs, BFS/DFS, Topological Sort</li><li>Dynamic Programming (Full)</li><li>Greedy Algorithms + Backtracking</li></ul></div>
+          <div class="hl-block"><h4>Projects & Practice</h4><ul><li>LeetCode 150 problem sprint</li><li>Daily 2-problem solve + review</li><li>Custom OJ submission tracking</li><li>DSA visualization projects</li><li>Contest participation (3 events)</li></ul></div>
+          <div class="hl-block"><h4>Placement Support</h4><ul><li>Resume DSA section review</li><li>2 Mock Interview Sessions</li><li>Company-specific problem sets</li><li>Time pressure simulation tests</li><li>System Design introduction</li></ul></div>
+          <div class="hl-block"><h4>Mentorship & Reviews</h4><ul><li>Weekly 1:1 code review</li><li>Code quality + optimization tips</li><li>Doubt sessions (4/week)</li><li>Peer comparison analytics</li><li>Final evaluation by industry mentor</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COURSE 2: MERN -->
+    <div class="course-card-full reveal">
+      <div class="ccf-top">
+        <div>
+          <div class="ccf-badge"><span class="num">02</span><span class="diff diff-intermediate">Intermediate</span></div>
+          <h2 class="ccf-title">Full Stack MERN + Gen AI Integration</h2>
+          <p class="ccf-outcome">Go from zero frontend knowledge to building and deploying production-grade full-stack applications with AI features. You will ship 4 real projects including an AI-integrated SaaS tool, complete with authentication, payments, and live deployment on Vercel + AWS.</p>
+          <div class="ccf-meta">
+            <span class="meta-item">⏱ <strong>60 Days</strong></span>
+            <span class="meta-item">📘 <strong>JS/TS Full Stack</strong></span>
+            <span class="meta-item">🤖 <strong>AI Features</strong></span>
+            <span class="meta-item">☁️ <strong>Cloud Deployed</strong></span>
+          </div>
+        </div>
+        <div class="ccf-price-block">
+          <div class="ccf-orig">₹5,999</div>
+          <div class="ccf-price">₹2,499</div>
+          <div class="ccf-save">SAVE 58%</div>
+          <a href="#" onclick="showPage('register')" class="ccf-enroll">Enroll Now →</a>
+        </div>
+      </div>
+      <div class="ccf-bottom">
+        <div class="highlights-grid">
+          <div class="hl-block"><h4>Tech Stack</h4><ul><li>MongoDB + Mongoose ODM</li><li>Express.js REST API (full)</li><li>React 18 + Hooks + Zustand</li><li>Node.js + JWT Auth</li><li>OpenAI / Gemini API integration</li><li>Stripe payments, Cloudinary</li></ul></div>
+          <div class="hl-block"><h4>4 Real Projects</h4><ul><li>Task Manager with Auth (Week 2)</li><li>Blog Platform with Rich Text (Week 4)</li><li>AI Resume Builder — live SaaS (Week 7)</li><li>E-Commerce + Dashboard (Final)</li></ul></div>
+          <div class="hl-block"><h4>Deployment & DevOps</h4><ul><li>Git + GitHub workflows</li><li>Vercel, Render, Railway deploys</li><li>Environment variables + secrets</li><li>Basic Docker containerization</li><li>CI/CD fundamentals</li></ul></div>
+          <div class="hl-block"><h4>Placement Support</h4><ul><li>Portfolio site built in Week 1</li><li>LinkedIn + GitHub optimization</li><li>3 Mock Interviews</li><li>Startup job referrals</li><li>System Design cover letter</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COURSE 3: Django -->
+    <div class="course-card-full reveal">
+      <div class="ccf-top">
+        <div>
+          <div class="ccf-badge"><span class="num">03</span><span class="diff diff-intermediate">Intermediate</span></div>
+          <h2 class="ccf-title">Full Stack Django + AI Agents</h2>
+          <p class="ccf-outcome">Master Python web development with Django's production-grade architecture and build autonomous AI Agents using LangChain and LLM APIs. By the end, you will have shipped a multi-agent workflow application with a React frontend — a portfolio piece that stands out in any interview.</p>
+          <div class="ccf-meta">
+            <span class="meta-item">⏱ <strong>55 Days</strong></span>
+            <span class="meta-item">📘 <strong>Python + Django</strong></span>
+            <span class="meta-item">🤖 <strong>LangChain Agents</strong></span>
+            <span class="meta-item">🐘 <strong>PostgreSQL</strong></span>
+          </div>
+        </div>
+        <div class="ccf-price-block">
+          <div class="ccf-orig">₹5,499</div>
+          <div class="ccf-price">₹2,299</div>
+          <div class="ccf-save">SAVE 58%</div>
+          <a href="#" onclick="showPage('register')" class="ccf-enroll">Enroll Now →</a>
+        </div>
+      </div>
+      <div class="ccf-bottom">
+        <div class="highlights-grid">
+          <div class="hl-block"><h4>Backend Stack</h4><ul><li>Django ORM + PostgreSQL</li><li>Django REST Framework (full)</li><li>Authentication — JWT + sessions</li><li>Celery + Redis task queues</li><li>API documentation with Swagger</li><li>Django Admin customization</li></ul></div>
+          <div class="hl-block"><h4>AI Agent Layer</h4><ul><li>LangChain fundamentals</li><li>Custom tools + memory systems</li><li>RAG (Retrieval Augmented Gen)</li><li>OpenAI Functions / Tool Calling</li><li>Agent orchestration patterns</li><li>Prompt engineering techniques</li></ul></div>
+          <div class="hl-block"><h4>Projects</h4><ul><li>Blog + API backend (Week 2)</li><li>Inventory management system (Wk 4)</li><li>AI document Q&A app (Week 6)</li><li>Multi-agent research assistant (Final)</li></ul></div>
+          <div class="hl-block"><h4>DevOps & Delivery</h4><ul><li>Docker + docker-compose</li><li>Deployment on Railway / DigitalOcean</li><li>Nginx + Gunicorn production setup</li><li>GitHub Actions CI pipeline</li><li>Monitoring with Sentry</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COURSE 4: Data Analytics -->
+    <div class="course-card-full reveal">
+      <div class="ccf-top">
+        <div>
+          <div class="ccf-badge"><span class="num">04</span><span class="diff diff-beginner">Beginner → Mid Level</span></div>
+          <h2 class="ccf-title">Data Analytics & Industry Tools</h2>
+          <p class="ccf-outcome">Go from Excel-level thinking to building interactive dashboards, writing production SQL, and presenting data stories that influence decisions. You will have a portfolio of 3 real-world analytics projects across e-commerce, healthcare, and finance domains.</p>
+          <div class="ccf-meta">
+            <span class="meta-item">⏱ <strong>50 Days</strong></span>
+            <span class="meta-item">📘 <strong>SQL + Python + BI</strong></span>
+            <span class="meta-item">📊 <strong>3 Industry Domains</strong></span>
+            <span class="meta-item">🏭 <strong>Industry Tool Stack</strong></span>
+          </div>
+        </div>
+        <div class="ccf-price-block">
+          <div class="ccf-orig">₹4,999</div>
+          <div class="ccf-price">₹2,199</div>
+          <div class="ccf-save">SAVE 56%</div>
+          <a href="#" onclick="showPage('register')" class="ccf-enroll">Enroll Now →</a>
+        </div>
+      </div>
+      <div class="ccf-bottom">
+        <div class="highlights-grid">
+          <div class="hl-block"><h4>Analytics Stack</h4><ul><li>SQL (PostgreSQL) — advanced queries</li><li>Python: Pandas, NumPy, Matplotlib</li><li>Power BI — full dashboard design</li><li>Tableau Public (basics)</li><li>Google Sheets advanced formulas</li><li>Excel Power Query + Pivot</li></ul></div>
+          <div class="hl-block"><h4>Data Skills</h4><ul><li>Data cleaning + transformation</li><li>EDA (Exploratory Data Analysis)</li><li>Statistical analysis basics</li><li>KPI design + metric frameworks</li><li>A/B testing fundamentals</li><li>Business storytelling with data</li></ul></div>
+          <div class="hl-block"><h4>Industry Projects</h4><ul><li>E-commerce sales dashboard (Week 3)</li><li>HR attrition analysis report (Week 5)</li><li>Financial portfolio tracker (Week 7)</li><li>Capstone: Product analytics case study</li></ul></div>
+          <div class="hl-block"><h4>Career Prep</h4><ul><li>Data analyst interview patterns</li><li>SQL test simulation (timed)</li><li>Case study presentation skills</li><li>LinkedIn profile for analytics roles</li><li>Referrals to analytics-hiring firms</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COURSE 5: BUNDLE -->
+    <div class="course-card-full reveal" style="border-color:rgba(255,77,0,0.35);background:linear-gradient(135deg,rgba(255,77,0,0.04),var(--bg2))">
+      <div class="ccf-top">
+        <div>
+          <div class="ccf-badge"><span class="num" style="background:var(--fire);color:#fff">🔥 BUNDLE</span><span class="diff diff-advanced">Most Comprehensive</span></div>
+          <h2 class="ccf-title">DSA + Full Stack + AI — Complete Bundle</h2>
+          <p class="ccf-outcome">The ultimate program for engineers who want it all. Master algorithms, build full-stack products, integrate AI, and emerge as a T-shaped engineer. This is the program that produces engineers who get multiple competing offers — not just one job.</p>
+          <div class="ccf-meta">
+            <span class="meta-item">⏱ <strong>60 Days Intensive</strong></span>
+            <span class="meta-item">📘 <strong>Everything</strong></span>
+            <span class="meta-item">🏆 <strong>Best ROI</strong></span>
+            <span class="meta-item">🎖️ <strong>Priority Mentorship</strong></span>
+          </div>
+        </div>
+        <div class="ccf-price-block">
+          <div class="ccf-orig">₹8,999</div>
+          <div class="ccf-price">₹2,699</div>
+          <div class="ccf-save">SAVE 70% — BEST VALUE</div>
+          <a href="#" onclick="showPage('register')" class="ccf-enroll" style="background:linear-gradient(135deg,#ff4d00,#ff7a00)">Enroll Now →</a>
+        </div>
+      </div>
+      <div class="ccf-bottom">
+        <div class="highlights-grid">
+          <div class="hl-block"><h4>DSA Track (Weeks 1-3)</h4><ul><li>Core DSA: Arrays → Graphs → DP</li><li>LeetCode 100 curated set</li><li>Complexity analysis mastery</li><li>2 timed contest simulations</li></ul></div>
+          <div class="hl-block"><h4>Web Dev Track (Weeks 3-7)</h4><ul><li>React + Node.js full stack</li><li>3 deployed web applications</li><li>Authentication, payments, storage</li><li>Real SaaS product shipped</li></ul></div>
+          <div class="hl-block"><h4>AI Integration (Weeks 6-9)</h4><ul><li>LLM API integration patterns</li><li>RAG pipeline implementation</li><li>AI feature in final project</li><li>Prompt engineering certification</li></ul></div>
+          <div class="hl-block"><h4>Placement Acceleration</h4><ul><li>4 Mock Interviews</li><li>Portfolio with 5+ live projects</li><li>Priority referral network</li><li>Company-specific preparation</li><li>Salary negotiation coaching</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================================
+     PAGE: ROADMAP
+     ================================ -->
+<div id="page-roadmap" class="page">
+  <div class="page-header">
+    <div class="section-tag">Detailed Curriculum</div>
+    <h1 class="section-title">The <span>Roadmap</span></h1>
+    <p class="section-sub">Every week. Every day. Every task. No ambiguity — just a clear path from where you are to where you need to be.</p>
+  </div>
+  <div class="fire-line"></div>
+
+  <div class="roadmap-nav">
+    <button class="rm-tab active" onclick="switchRM(0,this)">DSA</button>
+    <button class="rm-tab" onclick="switchRM(1,this)">MERN + AI</button>
+    <button class="rm-tab" onclick="switchRM(2,this)">Django + AI</button>
+    <button class="rm-tab" onclick="switchRM(3,this)">Data Analytics</button>
+    <button class="rm-tab" onclick="switchRM(4,this)">Bundle</button>
+  </div>
+
+  <div class="roadmap-content">
+
+    <!-- DSA ROADMAP -->
+    <div class="rm-panel active" id="rm-0">
+      <div class="rm-overview">
+        <div class="rm-ov-item"><div class="val">45</div><div class="key">Days Total</div></div>
+        <div class="rm-ov-item"><div class="val">6</div><div class="key">Weeks</div></div>
+        <div class="rm-ov-item"><div class="val">150+</div><div class="key">Problems Solved</div></div>
+        <div class="rm-ov-item"><div class="val">3hrs</div><div class="key">Daily Practice</div></div>
+        <div class="rm-ov-item"><div class="val">Java/C++</div><div class="key">Language</div></div>
+      </div>
+
+      <div class="week-accordion">
+        <div class="week-header open" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 01</span>
+          <span class="week-title">Foundations — Arrays, Strings & Complexity</span>
+          <span class="week-range">Day 1–7</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body open">
+          <div class="wb-block"><h4>Learning Topics</h4><ul><li>Big O Notation — Time & Space (intuitive)</li><li>Arrays: traversal, prefix sums, sliding window</li><li>Two-pointer technique: pair problems</li><li>String manipulation: reversal, anagram, palindrome</li><li>Hashing: HashMap, HashSet patterns</li><li>Language setup: Java generics or C++ STL basics</li></ul></div>
+          <div class="wb-block"><h4>Daily Practice Tasks</h4><ul><li>Day 1: 5 easy array problems (LeetCode)</li><li>Day 2: Prefix sum mastery — 3 problems</li><li>Day 3: Two-pointer set — 4 problems</li><li>Day 4: String problems × 3</li><li>Day 5: HashMap patterns — 4 problems</li><li>Day 6–7: Mixed review + 1 medium problem</li></ul></div>
+          <div class="wb-block"><h4>Assignment</h4><ul><li>Build a custom frequency analyzer program</li><li>Implement prefix sum array from scratch</li><li>Write test cases for all solutions</li><li>Time yourself: solve 2 problems in 30 min</li></ul></div>
+          <div class="wb-block"><h4>Tools & Resources</h4><ul><li>LeetCode, IntelliJ IDEA / VS Code</li><li>Striver's A2Z Sheet (relevant sections)</li><li>Visualizer: VisuAlgo.net</li><li>Practice tracker spreadsheet (provided)</li></ul></div>
+          <div class="week-output"><h4>Weekly Output + Test</h4><p>25 problems solved. Timed test: 3 problems in 45 min. Mini-project: CLI program that finds subarrays with given sum — explain complexity in code comments.</p></div>
+        </div>
+      </div>
+
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 02</span>
+          <span class="week-title">Linked Lists, Stacks & Queues</span>
+          <span class="week-range">Day 8–14</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Learning Topics</h4><ul><li>Singly & Doubly Linked Lists from scratch</li><li>Fast/slow pointer (Floyd's cycle detection)</li><li>Stack: monotonic stack, next greater element</li><li>Queue: circular queue, deque patterns</li><li>LRU Cache implementation (interview favorite)</li><li>Real-world use cases: call stacks, browser history</li></ul></div>
+          <div class="wb-block"><h4>Daily Practice Tasks</h4><ul><li>Days 8-9: 6 Linked List problems</li><li>Days 10-11: Stack problems (monotonic focus)</li><li>Days 12-13: Queue + deque set</li><li>Day 14: LRU Cache + mixed review</li></ul></div>
+          <div class="wb-block"><h4>Assignment</h4><ul><li>Implement your own LinkedList class with: insert, delete, reverse, detect cycle</li><li>Build a browser "back/forward" simulation using stacks</li><li>Implement LRU Cache using HashMap + Doubly Linked List</li></ul></div>
+          <div class="wb-block"><h4>Mentor Review Focus</h4><ul><li>Pointer manipulation accuracy</li><li>Memory leak awareness</li><li>Code modularity: are you reusing helpers?</li><li>Edge cases: null checks, single-node, empty list</li></ul></div>
+          <div class="week-output"><h4>Weekly Output + Test</h4><p>20 problems solved. Implement LRU Cache from scratch with full test cases. Timed contest: 2 medium problems in 40 min. Mentor reviews your LRU code live.</p></div>
+        </div>
+      </div>
+
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 03</span>
+          <span class="week-title">Trees, BST & Recursion Mastery</span>
+          <span class="week-range">Day 15–21</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Learning Topics</h4><ul><li>Binary Trees: DFS (inorder/preorder/postorder)</li><li>BFS / Level-order traversal</li><li>BST: insert, delete, search, validate</li><li>Tree recursion patterns: max depth, diameter</li><li>Tries (Prefix Trees): insert, search, startsWith</li><li>Heaps: min/max heap, heap sort, priority queues</li></ul></div>
+          <div class="wb-block"><h4>Daily Practice Tasks</h4><ul><li>Days 15-17: Binary tree traversal set (8 problems)</li><li>Days 18-19: BST operations (6 problems)</li><li>Days 20-21: Trie + Heap problems (5 problems)</li></ul></div>
+          <div class="wb-block"><h4>Assignment</h4><ul><li>Build a contact search using Trie (autocomplete)</li><li>Serialize and deserialize a Binary Tree</li><li>Implement heap sort from scratch</li><li>Find lowest common ancestor in BST and general tree</li></ul></div>
+          <div class="wb-block"><h4>Visualizations</h4><ul><li>Draw all traversals of a given tree by hand first</li><li>Trace through recursive calls with a call stack diagram</li><li>Compare BST vs Hash lookups for K search problems</li></ul></div>
+          <div class="week-output"><h4>Weekly Output + Test</h4><p>Autocomplete CLI using Trie. Weekly test: 4 tree problems — 2 easy, 2 medium. Group code review session where each person presents their BST implementation.</p></div>
+        </div>
+      </div>
+
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 04</span>
+          <span class="week-title">Graphs — BFS, DFS & Algorithms</span>
+          <span class="week-range">Day 22–28</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Learning Topics</h4><ul><li>Graph representations: adjacency list vs matrix</li><li>BFS: shortest path, level-order, bipartite check</li><li>DFS: connected components, cycle detection</li><li>Topological Sort (Kahn's + DFS)</li><li>Dijkstra's algorithm (weighted graphs)</li><li>Union-Find / Disjoint Set Union (DSU)</li></ul></div>
+          <div class="wb-block"><h4>Daily Practice Tasks</h4><ul><li>Days 22-23: BFS problems — word ladder, rotten oranges</li><li>Days 24-25: DFS — number of islands, clone graph</li><li>Days 26-27: Topological sort problems</li><li>Day 28: Dijkstra + DSU problems</li></ul></div>
+          <div class="wb-block"><h4>Real-World Context</h4><ul><li>How Google Maps uses Dijkstra</li><li>How social networks detect communities</li><li>How package managers resolve dependencies (topo sort)</li><li>Build a mini "dependency resolver" CLI</li></ul></div>
+          <div class="wb-block"><h4>Assignment</h4><ul><li>Implement Dijkstra from scratch</li><li>Solve: Course Schedule I & II (LeetCode 207, 210)</li><li>Build a graph problem: "Find friend groups" using DSU</li></ul></div>
+          <div class="week-output"><h4>Weekly Output + Test</h4><p>Dependency resolver using topological sort. Contest simulation: 3 graph problems in 60 min. Mentor reviews graph implementations for correctness and efficiency.</p></div>
+        </div>
+      </div>
+
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 05</span>
+          <span class="week-title">Dynamic Programming — Foundation to Advanced</span>
+          <span class="week-range">Day 29–38</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Learning Topics</h4><ul><li>DP mindset: identify subproblems + optimal substructure</li><li>1D DP: Fibonacci variants, climbing stairs, house robber</li><li>2D DP: grid problems, unique paths, LCS, edit distance</li><li>Knapsack patterns: 0/1, unbounded, subset sum</li><li>DP on trees and strings</li><li>Memoization vs Tabulation vs Space optimization</li></ul></div>
+          <div class="wb-block"><h4>Daily Practice Tasks</h4><ul><li>Days 29-31: 1D DP — 9 core problems</li><li>Days 32-34: 2D DP grid problems — 8 problems</li><li>Days 35-36: Knapsack variants — 6 problems</li><li>Days 37-38: DP on strings + trees — 5 problems</li></ul></div>
+          <div class="wb-block"><h4>Technique Drills</h4><ul><li>For each problem: write recursion FIRST</li><li>Then add memoization</li><li>Then convert to bottom-up tabulation</li><li>Finally optimize space if possible</li></ul></div>
+          <div class="wb-block"><h4>Assignment</h4><ul><li>Solve and explain: LCS, Edit Distance, Coin Change 2</li><li>Build a comparison: memoized vs tabulated — benchmark runtime</li><li>Solve a company-tagged DP problem (Amazon, Google)</li></ul></div>
+          <div class="week-output"><h4>Weekly Output + Test</h4><p>25 DP problems documented with complexity analysis. Timed test: 2 medium DP problems in 45 min. Present one DP solution with all 3 approaches to peer group.</p></div>
+        </div>
+      </div>
+
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 06</span>
+          <span class="week-title">Greedy, Backtracking & Final Sprint</span>
+          <span class="week-range">Day 39–45</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Learning Topics</h4><ul><li>Greedy: interval scheduling, activity selection</li><li>Greedy proofs: why greedy works</li><li>Backtracking: N-Queens, Sudoku solver, permutations</li><li>Bit manipulation: XOR tricks, counting bits</li><li>Math patterns: GCD, prime sieve, modular arithmetic</li><li>Interview patterns: sliding window, two pointer review</li></ul></div>
+          <div class="wb-block"><h4>Final Sprint</h4><ul><li>Days 39-40: 8 Greedy problems</li><li>Days 41-42: 6 Backtracking problems</li><li>Day 43: Bit manipulation sprint</li><li>Day 44: Mock interview simulation (full)</li><li>Day 45: Final review + evaluation</li></ul></div>
+          <div class="wb-block"><h4>Placement Simulation</h4><ul><li>45-min timed FAANG-style mock interview</li><li>Think-aloud protocol practice</li><li>Code on Google Docs (no IDE)</li><li>Follow-up questions on complexity</li></ul></div>
+          <div class="wb-block"><h4>Final Deliverables</h4><ul><li>150+ problems solved (documented)</li><li>Personal DSA cheat sheet created</li><li>GitHub repo: all solutions with explanations</li><li>LeetCode profile with streak</li></ul></div>
+          <div class="week-output"><h4>Final Evaluation</h4><p>2-hour final test: 4 problems (2 medium, 2 hard). Industry mentor conducts final review. Certificate issued on passing. LinkedIn recommendation from program mentor.</p></div>
+        </div>
+      </div>
+
+      <div class="daily-routine">
+        <div class="dr-title">Sample Daily Routine (3 hrs/day)</div>
+        <div class="dr-grid">
+          <div class="dr-slot"><div class="dr-time">7:00–7:30 AM</div><div class="dr-act">Review yesterday's notes</div></div>
+          <div class="dr-slot"><div class="dr-time">7:30–9:30 AM</div><div class="dr-act">Solve 2–3 new problems</div></div>
+          <div class="dr-slot"><div class="dr-time">Eve: 6–7 PM</div><div class="dr-act">Watch concept video</div></div>
+          <div class="dr-slot"><div class="dr-time">9–10 PM</div><div class="dr-act">Weekly assignment work</div></div>
+        </div>
+      </div>
+
+      <div class="rm-final-project">
+        <div class="fp-title">Final Project: DSA Visualizer + Portfolio</div>
+        <p class="fp-desc">Build a web-based DSA visualizer that animates sorting algorithms, graph traversals, and tree operations. Host it on GitHub Pages. This becomes your portfolio proof of DSA mastery — something no resume bullet point can replace.</p>
+        <div class="fp-stack"><span class="fp-tag">HTML/CSS/JS</span><span class="fp-tag">150+ LeetCode</span><span class="fp-tag">GitHub Portfolio</span><span class="fp-tag">Algorithm Visualization</span><span class="fp-tag">Java/C++ Implementation</span></div>
+      </div>
+    </div>
+
+    <!-- MERN ROADMAP -->
+    <div class="rm-panel" id="rm-1">
+      <div class="rm-overview">
+        <div class="rm-ov-item"><div class="val">60</div><div class="key">Days Total</div></div>
+        <div class="rm-ov-item"><div class="val">8</div><div class="key">Weeks</div></div>
+        <div class="rm-ov-item"><div class="val">4</div><div class="key">Live Projects</div></div>
+        <div class="rm-ov-item"><div class="val">3–4hrs</div><div class="key">Daily Practice</div></div>
+        <div class="rm-ov-item"><div class="val">Deployed</div><div class="key">All Projects Live</div></div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header open" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 01</span>
+          <span class="week-title">JavaScript Deep Dive + React Fundamentals</span>
+          <span class="week-range">Day 1–7</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body open">
+          <div class="wb-block"><h4>Topics</h4><ul><li>ES6+: arrow functions, destructuring, spread/rest</li><li>Async JS: callbacks, promises, async/await</li><li>Closures, hoisting, event loop (visual)</li><li>React 18: JSX, components, props, state</li><li>useEffect, useState, custom hooks</li><li>React Router v6: SPA routing patterns</li></ul></div>
+          <div class="wb-block"><h4>Daily Tasks</h4><ul><li>Days 1-2: 10 JS exercises (async focus)</li><li>Days 3-4: Build 3 React mini-components</li><li>Days 5-6: Multi-page React app (no backend)</li><li>Day 7: Deploy static site to Vercel</li></ul></div>
+          <div class="wb-block"><h4>Output</h4><ul><li>Personal Portfolio React site — live on Vercel</li><li>Demonstrates: routing, state, hooks, responsive CSS</li><li>This goes on your LinkedIn immediately</li></ul></div>
+          <div class="week-output"><h4>Week 1 Deliverable</h4><p>Live portfolio website on custom domain. Code reviewed by mentor for component architecture and hook usage correctness.</p></div>
+        </div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 02–03</span>
+          <span class="week-title">Node.js + Express API + MongoDB</span>
+          <span class="week-range">Day 8–21</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Topics</h4><ul><li>Node.js: modules, file system, event emitter</li><li>Express.js: routing, middleware, error handling</li><li>REST API design: CRUD, status codes, validation</li><li>MongoDB + Mongoose: schemas, models, queries</li><li>Authentication: JWT tokens, bcrypt passwords</li><li>Input validation: Joi / express-validator</li></ul></div>
+          <div class="wb-block"><h4>Project Built</h4><ul><li>Task Manager API — full CRUD with auth</li><li>User registration + login + protected routes</li><li>Tested with Postman / Thunder Client</li><li>Deployed to Railway or Render</li></ul></div>
+          <div class="wb-block"><h4>Deep Dives</h4><ul><li>Middleware execution order visualization</li><li>MongoDB aggregation pipelines</li><li>Refresh token rotation pattern</li><li>Rate limiting with express-rate-limit</li></ul></div>
+          <div class="week-output"><h4>Week 2-3 Output</h4><p>Full REST API with auth — deployed and documented with Swagger/README. Frontend connected. Mentor reviews API design for RESTfulness and security holes.</p></div>
+        </div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 04–05</span>
+          <span class="week-title">Full Stack Connection + State Management</span>
+          <span class="week-range">Day 22–35</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Topics</h4><ul><li>Axios + React Query for data fetching</li><li>Zustand for global state management</li><li>Form handling: React Hook Form + validation</li><li>File uploads: Multer + Cloudinary integration</li><li>Real-time: Socket.io fundamentals</li><li>Environment variables + CORS configuration</li></ul></div>
+          <div class="wb-block"><h4>Project: Blog Platform</h4><ul><li>Rich text editor (Quill/TipTap)</li><li>Image upload for post covers</li><li>User comments with real-time update</li><li>Admin dashboard with analytics</li><li>SEO-ready with React Helmet</li></ul></div>
+          <div class="wb-block"><h4>Extra Challenges</h4><ul><li>Add dark mode toggle with persistence</li><li>Implement infinite scroll pagination</li><li>Add email verification on signup (Nodemailer)</li></ul></div>
+          <div class="week-output"><h4>Output</h4><p>Blog platform — live, shareable URL. Shows full stack integration competence. Peer code reviews in batch group.</p></div>
+        </div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 06–07</span>
+          <span class="week-title">AI Integration — OpenAI APIs + SaaS Features</span>
+          <span class="week-range">Day 36–49</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>AI Topics</h4><ul><li>OpenAI Chat Completions API</li><li>Streaming responses in React (SSE)</li><li>Prompt engineering for consistent outputs</li><li>Function calling / tool use patterns</li><li>Gemini API as OpenAI alternative</li><li>Token management + cost optimization</li></ul></div>
+          <div class="wb-block"><h4>SaaS Features</h4><ul><li>Stripe payment integration (subscriptions)</li><li>Usage limits + credit system</li><li>Admin dashboard with user management</li><li>Email receipts (Resend API)</li></ul></div>
+          <div class="wb-block"><h4>Project: AI Resume Builder</h4><ul><li>User inputs job description + experience</li><li>AI generates tailored resume sections</li><li>PDF export with jsPDF</li><li>Stripe paywall: 3 free, paid after</li><li>Deployed on Vercel + Railway</li></ul></div>
+          <div class="week-output"><h4>Output</h4><p>Live SaaS product with Stripe payments and AI features. This is a real product — mentor helps position it for your portfolio and potential monetization.</p></div>
+        </div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 08</span>
+          <span class="week-title">Final Project + Deployment + Placement Prep</span>
+          <span class="week-range">Day 50–60</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Final Project: E-Commerce Platform</h4><ul><li>Product catalog with search + filter</li><li>Cart, wishlist, checkout flow</li><li>Stripe payments + order management</li><li>Seller dashboard with inventory</li><li>AI product recommendation engine</li></ul></div>
+          <div class="wb-block"><h4>DevOps & Production</h4><ul><li>Environment parity: dev/staging/prod</li><li>GitHub Actions CI/CD pipeline</li><li>Basic Docker containerization</li><li>Performance monitoring with Sentry</li></ul></div>
+          <div class="wb-block"><h4>Placement Sprint</h4><ul><li>3 mock technical interviews</li><li>System design: URL shortener, chat app</li><li>Resume + LinkedIn final review</li><li>Referrals to hiring companies</li></ul></div>
+          <div class="week-output"><h4>Final Deliverable</h4><p>Portfolio with 4 live projects. Final evaluation by industry engineer. Certificate. Placement support activated.</p></div>
+        </div>
+      </div>
+      <div class="rm-final-project">
+        <div class="fp-title">Final Project: Full-Stack E-Commerce with AI Recommendations</div>
+        <p class="fp-desc">A production-ready e-commerce platform with real payments, AI-powered product recommendations, seller dashboard, and full deployment on cloud infrastructure. Not a toy project — a real application you can show to any frontend or backend interviewer.</p>
+        <div class="fp-stack"><span class="fp-tag">React 18</span><span class="fp-tag">Node.js</span><span class="fp-tag">MongoDB</span><span class="fp-tag">OpenAI API</span><span class="fp-tag">Stripe</span><span class="fp-tag">Vercel + Railway</span><span class="fp-tag">TypeScript</span></div>
+      </div>
+    </div>
+
+    <!-- DJANGO ROADMAP -->
+    <div class="rm-panel" id="rm-2">
+      <div class="rm-overview">
+        <div class="rm-ov-item"><div class="val">55</div><div class="key">Days Total</div></div>
+        <div class="rm-ov-item"><div class="val">7</div><div class="key">Weeks</div></div>
+        <div class="rm-ov-item"><div class="val">4</div><div class="key">Projects Built</div></div>
+        <div class="rm-ov-item"><div class="val">3hrs</div><div class="key">Daily Practice</div></div>
+        <div class="rm-ov-item"><div class="val">Python</div><div class="key">Primary Language</div></div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header open" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 01–02</span>
+          <span class="week-title">Python OOP + Django Architecture Mastery</span>
+          <span class="week-range">Day 1–14</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body open">
+          <div class="wb-block"><h4>Python Deep Dive</h4><ul><li>OOP: classes, inheritance, dunder methods</li><li>Decorators, generators, context managers</li><li>Type hints and mypy basics</li><li>Virtual environments + pip + poetry</li></ul></div>
+          <div class="wb-block"><h4>Django Core</h4><ul><li>MTV architecture: Models, Templates, Views</li><li>URL routing + namespaces</li><li>Django ORM: QuerySets, relations, migrations</li><li>Django Admin: customization + inline models</li><li>Class-based views vs Function-based</li></ul></div>
+          <div class="wb-block"><h4>Project: Blog with Admin</h4><ul><li>Custom user model from scratch</li><li>CRUD operations via Django views</li><li>Admin panel customized for content team</li><li>PostgreSQL as production DB</li></ul></div>
+          <div class="week-output"><h4>Week 1-2 Output</h4><p>Full Django blog deployed on Railway with PostgreSQL. Admin panel demo. Code reviewed for ORM efficiency and Django conventions.</p></div>
+        </div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 03–04</span>
+          <span class="week-title">Django REST Framework + Authentication</span>
+          <span class="week-range">Day 15–28</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>DRF Mastery</h4><ul><li>Serializers: ModelSerializer, nested relations</li><li>ViewSets + Routers (full CRUD in 10 lines)</li><li>Permissions: IsAuthenticated, custom classes</li><li>JWT with djangorestframework-simplejwt</li><li>API versioning + documentation (drf-spectacular)</li><li>Filtering, searching, pagination</li></ul></div>
+          <div class="wb-block"><h4>Task Queue</h4><ul><li>Celery setup with Redis broker</li><li>Async tasks: email sending, report generation</li><li>Celery Beat for scheduled tasks</li><li>Monitoring with Flower dashboard</li></ul></div>
+          <div class="wb-block"><h4>Project: Inventory API</h4><ul><li>Full CRUD REST API with DRF</li><li>JWT auth + role-based access</li><li>Async email notifications (Celery)</li><li>Swagger docs auto-generated</li></ul></div>
+          <div class="week-output"><h4>Output</h4><p>Production-ready REST API — tested with Postman collection. API docs live. Mentor reviews serializer design and permission logic.</p></div>
+        </div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 05–06</span>
+          <span class="week-title">LangChain + AI Agents + RAG Pipelines</span>
+          <span class="week-range">Day 29–42</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>LangChain Core</h4><ul><li>Chains: PromptTemplate → LLM → OutputParser</li><li>Memory: ConversationBufferMemory, summary memory</li><li>Custom tools: web search, calculator, DB query</li><li>Agents: ReAct agent, function calling agent</li><li>LCEL (LangChain Expression Language)</li></ul></div>
+          <div class="wb-block"><h4>RAG Implementation</h4><ul><li>Document loaders: PDF, web, CSV</li><li>Text splitting strategies</li><li>Vector stores: ChromaDB, FAISS</li><li>Embeddings: OpenAI, HuggingFace</li><li>Retrieval chain: similarity search + LLM</li></ul></div>
+          <div class="wb-block"><h4>Project: AI Document Q&A</h4><ul><li>Upload PDF → chunk → embed → store</li><li>Query via chat UI (React frontend)</li><li>Source citations in responses</li><li>Conversation history with memory</li></ul></div>
+          <div class="week-output"><h4>Output</h4><p>Working RAG application with real PDFs. Chat UI connected to Django backend + LangChain. Deployed and shareable.</p></div>
+        </div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 07</span>
+          <span class="week-title">Final Project — Multi-Agent Research Assistant</span>
+          <span class="week-range">Day 43–55</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Architecture</h4><ul><li>Orchestrator agent routes tasks to specialists</li><li>Researcher agent: web search + summarization</li><li>Writer agent: structured report generation</li><li>Reviewer agent: fact-checking and citations</li><li>Django backend serves agent results via API</li></ul></div>
+          <div class="wb-block"><h4>Production Setup</h4><ul><li>Docker + docker-compose for full stack</li><li>Nginx + Gunicorn serving Django</li><li>Redis for Celery + session storage</li><li>GitHub Actions: test → build → deploy</li></ul></div>
+          <div class="week-output"><h4>Final Evaluation</h4><p>Multi-agent app demo to mentor panel. System design interview simulation. Deployment walkthrough.</p></div>
+        </div>
+      </div>
+      <div class="rm-final-project">
+        <div class="fp-title">Final Project: Multi-Agent Research Assistant</div>
+        <p class="fp-desc">A fully autonomous multi-agent system where specialized AI agents collaborate to research topics, write reports, and validate facts. Built on Django + LangChain + React, containerized with Docker, deployed to production. A showcase piece for AI/ML engineering roles.</p>
+        <div class="fp-stack"><span class="fp-tag">Django REST</span><span class="fp-tag">LangChain</span><span class="fp-tag">OpenAI</span><span class="fp-tag">ChromaDB</span><span class="fp-tag">Celery</span><span class="fp-tag">Docker</span><span class="fp-tag">PostgreSQL</span></div>
+      </div>
+    </div>
+
+    <!-- DATA ANALYTICS ROADMAP -->
+    <div class="rm-panel" id="rm-3">
+      <div class="rm-overview">
+        <div class="rm-ov-item"><div class="val">50</div><div class="key">Days Total</div></div>
+        <div class="rm-ov-item"><div class="val">7</div><div class="key">Weeks</div></div>
+        <div class="rm-ov-item"><div class="val">3</div><div class="key">Industry Projects</div></div>
+        <div class="rm-ov-item"><div class="val">2–3hrs</div><div class="key">Daily</div></div>
+        <div class="rm-ov-item"><div class="val">SQL+Python</div><div class="key">Core Tools</div></div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header open" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 01–02</span>
+          <span class="week-title">SQL Mastery — From Basics to Window Functions</span>
+          <span class="week-range">Day 1–14</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body open">
+          <div class="wb-block"><h4>SQL Curriculum</h4><ul><li>SELECT, WHERE, ORDER BY, LIMIT mastery</li><li>JOINs: INNER, LEFT, RIGHT, FULL OUTER, SELF</li><li>Aggregations: GROUP BY, HAVING, ROLLUP</li><li>Subqueries: correlated, scalar, CTEs</li><li>Window functions: ROW_NUMBER, RANK, LAG, LEAD</li><li>Indexes, query optimization, EXPLAIN ANALYZE</li></ul></div>
+          <div class="wb-block"><h4>Daily Tasks</h4><ul><li>Days 1-7: 20 SQL exercises (HackerRank + StrataScratch)</li><li>Days 8-14: Real dataset analysis: customer orders DB</li><li>Write and optimize 10 complex queries</li></ul></div>
+          <div class="wb-block"><h4>Assignment</h4><ul><li>Analyze e-commerce DB: find top customers, revenue by region, month-over-month growth</li><li>Write a report narrative for each query result</li></ul></div>
+          <div class="week-output"><h4>Output</h4><p>SQL portfolio: 30 documented queries with business context. Timed SQL test simulating data analyst interview.</p></div>
+        </div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 03–04</span>
+          <span class="week-title">Python for Data — Pandas, NumPy, EDA</span>
+          <span class="week-range">Day 15–28</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Python Data Stack</h4><ul><li>Pandas: DataFrame creation, indexing, loc vs iloc</li><li>Data cleaning: nulls, duplicates, type conversion</li><li>Merging, reshaping, groupby, pivot_table</li><li>NumPy: vectorized operations, broadcasting</li><li>Matplotlib + Seaborn: chart types and when to use</li><li>Plotly Express: interactive visualizations</li></ul></div>
+          <div class="wb-block"><h4>EDA Framework</h4><ul><li>Step 1: Shape + info + describe</li><li>Step 2: Missing value analysis</li><li>Step 3: Distribution analysis (histograms, boxplots)</li><li>Step 4: Correlation analysis</li><li>Step 5: Business hypothesis testing</li></ul></div>
+          <div class="wb-block"><h4>Project: HR Attrition EDA</h4><ul><li>IBM HR Analytics dataset (1470 rows)</li><li>Find top predictors of attrition</li><li>Statistical summary + 8 charts</li><li>Recommendations report</li></ul></div>
+          <div class="week-output"><h4>Output</h4><p>Jupyter Notebook EDA report — publishable on Kaggle or GitHub. Mentor reviews for chart quality and business insight clarity.</p></div>
+        </div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 05–07</span>
+          <span class="week-title">Power BI Dashboards + Business Storytelling</span>
+          <span class="week-range">Day 29–50</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Power BI Curriculum</h4><ul><li>Data import: Excel, CSV, SQL Server, APIs</li><li>Power Query: transformations, M language basics</li><li>DAX: calculated columns, measures, time intelligence</li><li>Visuals: bar, line, card, map, matrix, funnel</li><li>Report design: layout, theming, accessibility</li><li>Publishing to Power BI Service, embed options</li></ul></div>
+          <div class="wb-block"><h4>Dashboard Projects</h4><ul><li>Sales Performance Dashboard (retail dataset)</li><li>Financial P&L Dashboard (quarterly)</li><li>HR People Analytics Dashboard</li></ul></div>
+          <div class="wb-block"><h4>Capstone: Product Analytics</h4><ul><li>Real product event data (provided)</li><li>Build: acquisition, activation, retention funnel</li><li>Present findings to mentor as a PM would</li><li>Written recommendations report</li></ul></div>
+          <div class="week-output"><h4>Final Output</h4><p>3 Power BI dashboards + capstone analysis. Final presentation to mentor panel. Certificate issued.</p></div>
+        </div>
+      </div>
+      <div class="rm-final-project">
+        <div class="fp-title">Capstone: Product Analytics Case Study</div>
+        <p class="fp-desc">Using real product event data, you will build a complete product analytics dashboard tracing the full user journey from acquisition to revenue. Your analysis will include SQL queries, Python EDA, a Power BI dashboard, and a written recommendations deck — exactly what a data analyst delivers in their first month on the job.</p>
+        <div class="fp-stack"><span class="fp-tag">SQL (PostgreSQL)</span><span class="fp-tag">Pandas</span><span class="fp-tag">Seaborn</span><span class="fp-tag">Power BI</span><span class="fp-tag">Funnel Analysis</span><span class="fp-tag">Presentation Deck</span></div>
+      </div>
+    </div>
+
+    <!-- BUNDLE ROADMAP -->
+    <div class="rm-panel" id="rm-4">
+      <div class="rm-overview">
+        <div class="rm-ov-item"><div class="val">60</div><div class="key">Days Total</div></div>
+        <div class="rm-ov-item"><div class="val">9</div><div class="key">Weeks</div></div>
+        <div class="rm-ov-item"><div class="val">5+</div><div class="key">Live Projects</div></div>
+        <div class="rm-ov-item"><div class="val">4hrs</div><div class="key">Daily</div></div>
+        <div class="rm-ov-item"><div class="val">Everything</div><div class="key">Coverage</div></div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header open" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 01–03</span>
+          <span class="week-title">DSA Bootcamp — Core Algorithms Sprint</span>
+          <span class="week-range">Day 1–21</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body open">
+          <div class="wb-block"><h4>Compressed DSA Track</h4><ul><li>Week 1: Arrays, Strings, Hashing — 25 problems</li><li>Week 2: LinkedLists, Stacks, Trees — 20 problems</li><li>Week 3: Graphs, DP fundamentals — 20 problems</li><li>100 problems total in 21 days</li><li>Focus: patterns over grinding</li></ul></div>
+          <div class="wb-block"><h4>Approach</h4><ul><li>Pattern recognition first: sliding window, two-pointer, BFS/DFS</li><li>Template-based solving (reusable code patterns)</li><li>Complexity analysis for every solution</li><li>2 timed mock tests (45 min each)</li></ul></div>
+          <div class="week-output"><h4>Week 1-3 Output</h4><p>100 problems solved, GitHub repository with documented solutions. DSA foundation complete — ready to integrate with projects.</p></div>
+        </div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 04–07</span>
+          <span class="week-title">Full Stack MERN — Rapid Product Building</span>
+          <span class="week-range">Day 22–49</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>Web Dev Track</h4><ul><li>React 18 + hooks + state management</li><li>Node/Express REST API complete</li><li>MongoDB + Mongoose full stack</li><li>JWT Authentication + refresh tokens</li><li>File uploads, emails, payments</li></ul></div>
+          <div class="wb-block"><h4>3 Projects</h4><ul><li>Portfolio site (Week 4) — on Vercel</li><li>Blog Platform with Auth (Week 5-6)</li><li>Task Manager SaaS (Week 7)</li></ul></div>
+          <div class="wb-block"><h4>DSA-in-Web Connection</h4><ul><li>Use LRU Cache for API caching</li><li>Apply graph concepts to social follow system</li><li>Demonstrate DSA knowledge in web context</li></ul></div>
+          <div class="week-output"><h4>Output</h4><p>3 deployed web projects. Portfolio live. Demonstrates ability to bridge DSA knowledge with real product development.</p></div>
+        </div>
+      </div>
+      <div class="week-accordion">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-num">WEEK 08–09</span>
+          <span class="week-title">AI Integration + Final Project + Placement</span>
+          <span class="week-range">Day 50–60</span>
+          <span class="week-chevron">▼</span>
+        </div>
+        <div class="week-body">
+          <div class="wb-block"><h4>AI Layer</h4><ul><li>OpenAI API integration in MERN stack</li><li>RAG pipeline basics (LangChain)</li><li>AI feature in final project</li><li>Prompt engineering for product use cases</li></ul></div>
+          <div class="wb-block"><h4>Final Project</h4><ul><li>AI-powered full-stack application</li><li>Complete: frontend + backend + AI + deployment</li><li>Stripe payments or real data integration</li><li>Production-ready with CI/CD</li></ul></div>
+          <div class="wb-block"><h4>Placement Sprint</h4><ul><li>4 Mock Interviews (DSA + System Design)</li><li>5 live projects on portfolio</li><li>Priority referrals to partner companies</li><li>Salary negotiation coaching</li></ul></div>
+          <div class="week-output"><h4>Final Evaluation</h4><p>Portfolio demo day. 5 live projects. Industry mentor final review. Certificate. Placement support activated with priority.</p></div>
+        </div>
+      </div>
+      <div class="daily-routine">
+        <div class="dr-title">Bundle Daily Routine (4 hrs/day)</div>
+        <div class="dr-grid">
+          <div class="dr-slot"><div class="dr-time">6:30–7:30 AM</div><div class="dr-act">DSA problems (1–2)</div></div>
+          <div class="dr-slot"><div class="dr-time">8:00–10:00 AM</div><div class="dr-act">Web dev / coding</div></div>
+          <div class="dr-slot"><div class="dr-time">7–8:30 PM</div><div class="dr-act">Concept learning</div></div>
+          <div class="dr-slot"><div class="dr-time">9–9:30 PM</div><div class="dr-act">Review + notes</div></div>
+        </div>
+      </div>
+      <div class="rm-final-project">
+        <div class="fp-title">Final Project: AI-Powered Full-Stack Application</div>
+        <p class="fp-desc">Build a complete, AI-enhanced full-stack product that demonstrates DSA efficiency, clean architecture, and AI integration. This capstone project represents everything learned — algorithms, web development, and AI features — in one production deployment that you own.</p>
+        <div class="fp-stack"><span class="fp-tag">DSA Optimized</span><span class="fp-tag">React</span><span class="fp-tag">Node.js</span><span class="fp-tag">MongoDB</span><span class="fp-tag">OpenAI</span><span class="fp-tag">Docker</span><span class="fp-tag">5 Live Projects</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================================
+     PAGE: REGISTER
+     ================================ -->
+<div id="page-register" class="page">
+  <div class="reg-wrap">
+    <div class="section-tag">Join FLAMES 2026</div>
+    <h1 class="section-title" style="margin-bottom:2rem">Secure Your <span>Seat</span></h1>
+
+    <div class="step-indicator" id="step-indicator">
+      <div class="step-item"><div class="step-circle active" id="sc-1">1</div><div class="step-label">You</div></div>
+      <div class="step-item"><div class="step-circle" id="sc-2">2</div><div class="step-label">Course</div></div>
+      <div class="step-item"><div class="step-circle" id="sc-3">3</div><div class="step-label">Confirm</div></div>
+    </div>
+
+    <div id="success-screen" class="success-screen">
+      <div class="success-icon">🔥</div>
+      <h2 class="success-title">You're In!</h2>
+      <p class="success-msg">Your seat is reserved. Check your email for batch details, WhatsApp group link, and onboarding resources. FLAMES 2026 begins soon.</p>
+      <button class="btn-primary" onclick="showPage('home')">Back to Home</button>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="form-step active" id="step-1">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" id="f-name" placeholder="Arjun Sharma">
+        <div class="error-msg" id="err-name">Please enter your full name</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" id="f-email" placeholder="arjun@college.edu">
+        <div class="error-msg" id="err-email">Please enter a valid email</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input type="tel" class="form-input" id="f-phone" placeholder="+91 99999 00000">
+        <div class="error-msg" id="err-phone">Please enter a valid 10-digit number</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">College / University</label>
+        <input type="text" class="form-input" id="f-college" placeholder="VIT Vellore / DTU Delhi">
+        <div class="error-msg" id="err-college">Please enter your college name</div>
+      </div>
+      <button class="btn-primary" onclick="nextStep(1)" style="width:100%;margin-top:1rem">Continue to Course Selection →</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form-step" id="step-2">
+      <div class="form-group">
+        <label class="form-label">Select Courses (max 2)</label>
+        <p class="select-note">Choose up to 2 courses. Bundle counts as 1.</p>
+        <div class="course-select-grid" id="course-select">
+          <div class="cs-option" onclick="toggleCourse(this,'dsa')"><div class="cs-check"></div><div class="cs-name">Master DSA with Java / C++</div><div class="cs-price">₹1,999</div></div>
+          <div class="cs-option" onclick="toggleCourse(this,'mern')"><div class="cs-check"></div><div class="cs-name">Full Stack MERN + Gen AI</div><div class="cs-price">₹2,499</div></div>
+          <div class="cs-option" onclick="toggleCourse(this,'django')"><div class="cs-check"></div><div class="cs-name">Full Stack Django + AI Agents</div><div class="cs-price">₹2,299</div></div>
+          <div class="cs-option" onclick="toggleCourse(this,'da')"><div class="cs-check"></div><div class="cs-name">Data Analytics & Industry Tools</div><div class="cs-price">₹2,199</div></div>
+          <div class="cs-option" onclick="toggleCourse(this,'bundle')"><div class="cs-check"></div><div class="cs-name">🔥 Complete Bundle (Best Value)</div><div class="cs-price">₹2,699</div></div>
+        </div>
+        <div class="error-msg show" id="err-course" style="display:none">Please select at least one course</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Referral Code (optional)</label>
+        <input type="text" class="form-input" id="f-ref" placeholder="FLAMES-XXXX">
+      </div>
+      <div style="display:flex;gap:1rem;margin-top:1rem">
+        <button class="btn-outline" onclick="prevStep(2)" style="flex:1">← Back</button>
+        <button class="btn-primary" onclick="nextStep(2)" style="flex:2">Review & Confirm →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="form-step" id="step-3">
+      <div class="confirm-summary" id="confirm-summary"></div>
+      <div style="background:rgba(255,77,0,0.06);border:1px solid rgba(255,77,0,0.2);padding:1rem 1.25rem;border-radius:4px;margin-bottom:1.5rem;font-size:0.88rem;color:var(--muted)">
+        By enrolling you agree to our batch terms. Seat is confirmed on payment. Our team will reach you within 24 hours with payment details and batch schedule.
+      </div>
+      <div style="display:flex;gap:1rem">
+        <button class="btn-outline" onclick="prevStep(3)" style="flex:1">← Back</button>
+        <button class="btn-primary" onclick="submitForm()" style="flex:2">🔥 Confirm Enrollment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" onclick="showPage('home')">FLAMES<span style="color:var(--text)">2026</span></a>
+      <p>India's most intensive skill-transformation program for engineering students. Real mentors. Real projects. Real outcomes.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('courses')">Master DSA</a></li>
+        <li><a href="#" onclick="showPage('courses')">MERN + AI</a></li>
+        <li><a href="#" onclick="showPage('courses')">Django + Agents</a></li>
+        <li><a href="#" onclick="showPage('courses')">Data Analytics</a></li>
+        <li><a href="#" onclick="showPage('courses')">Bundle Course</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('roadmap')">Course Roadmap</a></li>
+        <li><a href="#">Free DSA Sheet</a></li>
+        <li><a href="#">Placement Guide</a></li>
+        <li><a href="#">Alumni Stories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@flames2026.in">hello@flames2026.in</a></li>
+        <li><a href="#">WhatsApp Community</a></li>
+        <li><a href="#">Telegram Channel</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 FLAMES. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">YouTube</a>
+      <a href="#">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// PAGE NAVIGATION
+const pages = ['home','courses','roadmap','register'];
+function showPage(id) {
+  pages.forEach(p => {
+    const el = document.getElementById('page-'+p);
+    if(el) el.classList.remove('active');
+    document.querySelectorAll('[data-page]').forEach(a=>{
+      a.classList.remove('active');
+      if(a.getAttribute('data-page')===id) a.classList.add('active');
+    });
+  });
+  const target = document.getElementById('page-'+id);
+  if(target) target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='home') initCounters();
+  return false;
+}
+
+// SCROLL PROGRESS
+window.addEventListener('scroll',()=>{
+  const el = document.getElementById('progress-bar');
+  const h = document.documentElement;
+  const pct = (window.scrollY/(h.scrollHeight-window.innerHeight))*100;
+  el.style.width = pct+'%';
+});
+
+// MOUSE GLOW
+const glow = document.getElementById('cursor-glow');
+document.addEventListener('mousemove',e=>{
+  glow.style.left = e.clientX+'px';
+  glow.style.top = e.clientY+'px';
+});
+
+// TYPING ANIMATION
+const phrases = ['Build → Deploy → Get Hired','Master Algorithms → Ship Products','From Student → Engineer','45 Days → Career Ready 🔥'];
+let pi=0,ci=0,deleting=false;
+function typeLoop(){
+  const el = document.getElementById('typing-text');
+  if(!el) return;
+  const current = phrases[pi];
+  if(!deleting){
+    el.textContent = current.slice(0,ci+1);
+    ci++;
+    if(ci===current.length){ deleting=true; setTimeout(typeLoop,1800); return; }
+  } else {
+    el.textContent = current.slice(0,ci-1);
+    ci--;
+    if(ci===0){ deleting=false; pi=(pi+1)%phrases.length; }
+  }
+  setTimeout(typeLoop, deleting?40:80);
+}
+typeLoop();
+
+// FIRE PARTICLES
+function createParticles(){
+  const container = document.getElementById('particles');
+  if(!container) return;
+  for(let i=0;i<25;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const hue = Math.random()*30+5;
+    p.style.cssText = `left:${Math.random()*100}%;background:hsl(${hue},100%,${50+Math.random()*30}%);height:${3+Math.random()*8}px;--dur:${2+Math.random()*3}s;--del:${Math.random()*3}s;--dx:${(Math.random()-0.5)*60}px`;
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// COUNTERS
+let countersInit = false;
+function initCounters(){
+  if(countersInit) return;
+  countersInit = true;
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const target = +el.getAttribute('data-target');
+    let cur = 0;
+    const step = target/60;
+    const timer = setInterval(()=>{
+      cur = Math.min(cur+step, target);
+      el.textContent = Math.floor(cur).toLocaleString();
+      if(cur>=target){ el.textContent=target.toLocaleString(); clearInterval(timer); }
+    },25);
+  });
+}
+
+// INTERSECTION OBSERVER
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target.closest('#page-home')) initCounters();
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal,.reveal-left').forEach(el=>observer.observe(el));
+setTimeout(initCounters,1000);
+
+// TESTIMONIALS SLIDER
+let slideIdx=0;
+function goSlide(n){
+  slideIdx=n;
+  const slider = document.getElementById('testi-slider');
+  if(slider) slider.style.transform=`translateX(-${n*100}%)`;
+  document.querySelectorAll('.testi-dot').forEach((d,i)=>d.classList.toggle('active',i===n));
+}
+setInterval(()=>goSlide((slideIdx+1)%3),5000);
+
+// RIPPLE
+document.querySelectorAll('.btn-primary').forEach(btn=>{
+  btn.addEventListener('click',function(e){
+    const r=document.createElement('span');
+    r.className='ripple';
+    const rect=this.getBoundingClientRect();
+    const size=Math.max(rect.width,rect.height);
+    r.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+    this.appendChild(r);
+    setTimeout(()=>r.remove(),500);
+  });
+});
+
+// ROADMAP TABS
+function switchRM(idx, btn){
+  document.querySelectorAll('.rm-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.rm-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  const panel = document.getElementById('rm-'+idx);
+  if(panel) panel.classList.add('active');
+}
+
+// ACCORDION
+function toggleWeek(header){
+  header.classList.toggle('open');
+  const body = header.nextElementSibling;
+  if(body) body.classList.toggle('open');
+}
+
+// REGISTRATION
+let formData = {name:'',email:'',phone:'',college:'',courses:[],ref:''};
+function nextStep(step){
+  if(step===1){
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const college = document.getElementById('f-college').value.trim();
+    let valid=true;
+    if(!name){document.getElementById('err-name').classList.add('show');document.getElementById('f-name').classList.add('error');valid=false;}
+    else{document.getElementById('err-name').classList.remove('show');document.getElementById('f-name').classList.remove('error');}
+    if(!email||!email.includes('@')){document.getElementById('err-email').classList.add('show');document.getElementById('f-email').classList.add('error');valid=false;}
+    else{document.getElementById('err-email').classList.remove('show');document.getElementById('f-email').classList.remove('error');}
+    if(!phone||phone.replace(/\D/g,'').length<10){document.getElementById('err-phone').classList.add('show');document.getElementById('f-phone').classList.add('error');valid=false;}
+    else{document.getElementById('err-phone').classList.remove('show');document.getElementById('f-phone').classList.remove('error');}
+    if(!college){document.getElementById('err-college').classList.add('show');document.getElementById('f-college').classList.add('error');valid=false;}
+    else{document.getElementById('err-college').classList.remove('show');document.getElementById('f-college').classList.remove('error');}
+    if(!valid) return;
+    formData.name=name;formData.email=email;formData.phone=phone;formData.college=college;
+    activateStep(2);
+  } else if(step===2){
+    const selected = document.querySelectorAll('.cs-option.selected');
+    if(selected.length===0){document.getElementById('err-course').style.display='block';return;}
+    document.getElementById('err-course').style.display='none';
+    formData.courses = Array.from(selected).map(el=>el.querySelector('.cs-name').textContent);
+    formData.ref = document.getElementById('f-ref').value.trim();
+    buildSummary();
+    activateStep(3);
+  }
+}
+function prevStep(step){
+  activateStep(step-1);
+}
+function activateStep(n){
+  document.querySelectorAll('.form-step').forEach((s,i)=>{
+    s.classList.toggle('active',i===n-1);
+  });
+  [1,2,3].forEach(i=>{
+    const c = document.getElementById('sc-'+i);
+    if(i<n) c.classList.add('done'),c.classList.remove('active');
+    else if(i===n) c.classList.add('active'),c.classList.remove('done');
+    else c.classList.remove('done','active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleCourse(el,id){
+  const selected = document.querySelectorAll('.cs-option.selected');
+  if(el.classList.contains('selected')){
+    el.classList.remove('selected');
+  } else {
+    if(selected.length>=2){alert('You can select up to 2 courses only.');return;}
+    el.classList.add('selected');
+  }
+}
+function buildSummary(){
+  const total = Array.from(document.querySelectorAll('.cs-option.selected')).reduce((s,el)=>{
+    return s + parseInt(el.querySelector('.cs-price').textContent.replace(/[^\d]/g,''));
+  },0);
+  const courses = formData.courses.join('<br>');
+  document.getElementById('confirm-summary').innerHTML = `
+    <div class="confirm-row"><span class="ckey">Name</span><span class="cval">${formData.name}</span></div>
+    <div class="confirm-row"><span class="ckey">Email</span><span class="cval">${formData.email}</span></div>
+    <div class="confirm-row"><span class="ckey">Phone</span><span class="cval">${formData.phone}</span></div>
+    <div class="confirm-row"><span class="ckey">College</span><span class="cval">${formData.college}</span></div>
+    <div class="confirm-row"><span class="ckey">Courses</span><span class="cval" style="text-align:right">${courses}</span></div>
+    ${formData.ref?`<div class="confirm-row"><span class="ckey">Referral</span><span class="cval">${formData.ref}</span></div>`:''}
+    <div class="confirm-row" style="border-top:1px solid rgba(255,77,0,0.3);padding-top:12px;margin-top:4px"><span class="ckey" style="color:var(--fire3);font-weight:600">Total</span><span class="cval" style="color:var(--fire);font-family:var(--font-head);font-size:1.3rem">₹${total.toLocaleString()}</span></div>
+  `;
+}
+function submitForm(){
+  document.querySelectorAll('.form-step').forEach(s=>s.style.display='none');
+  document.getElementById('step-indicator').style.display='none';
+  document.getElementById('success-screen').classList.add('show');
+  [1,2,3].forEach(i=>document.getElementById('sc-'+i).classList.add('done'));
+}
+</script>
+</body>
+</html>
